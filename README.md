@@ -12,7 +12,7 @@ Vite, Vue 3, TypeScript, Tailwind CSS 4, Vue Router, Pinia, Lucide Vue Next, @vu
 
 All routes require Auth0 authentication. The router `beforeEach` guard redirects unauthenticated users to Auth0 login.
 
-Every Netlify function calls `requireUser` (`netlify/lib/auth.ts`), which verifies the Auth0 ID token against the tenant's keys. A header that merely exists is not accepted. The browser sends the ID token via `useAuthToken()` + `apiFetch()`. Set `AUTH0_ALLOWED_EMAILS` if sign-ups are open in the tenant.
+Every Netlify function calls `requireUser` (`netlify/lib/auth.ts`), which verifies the Auth0 ID token against the tenant's keys. A header that merely exists is not accepted. The browser sends the ID token via `useAuthToken()` + `apiFetch()`. `AUTH0_ALLOWED_EMAILS` lists who may sign in; empty refuses everyone (the dashboard holds donor and contact details).
 
 Functions never take a client, Stripe customer or analytics hostname from the request: those come from `src/config/dashboard.ts` or server-side env (`STRIPE_CUSTOMER_ID`, `ANALYTICS_HOSTNAME`).
 

@@ -8,10 +8,11 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
  * SPA already holds) against the tenant's public keys: signature, issuer,
  * audience (= the SPA client id) and expiry.
  *
- * Optional AUTH0_ALLOWED_EMAILS (comma separated) restricts access to named
- * accounts, so a stray signup in the tenant can't reach client data.
+ * AUTH0_ALLOWED_EMAILS (comma separated) names the accounts allowed in, so a
+ * stray signup in the tenant can't reach client data. Required: empty refuses
+ * everyone.
  *
- * Env: AUTH0_DOMAIN, AUTH0_CLIENT_ID, optional AUTH0_ALLOWED_EMAILS.
+ * Env: AUTH0_DOMAIN, AUTH0_CLIENT_ID, AUTH0_ALLOWED_EMAILS.
  */
 
 export interface AuthedUser {
@@ -66,7 +67,13 @@ export async function requireUser(event: {
       .filter(Boolean);
     const email = typeof payload.email === 'string' ? payload.email.toLowerCase() : undefined;
 
-    if (allowed.length && (!email || !allowed.includes(email))) {
+    // Fails closed: with no list, nobody gets in. The dashboard holds donor
+    // and contact details, so a stray signup in the tenant must never see them.
+    if (!allowed.length) {
+      console.error('AUTH0_ALLOWED_EMAILS is empty: every sign-in is refused until it lists who may use the dashboard.');
+      return deny('Forbidden', 403);
+    }
+    if (!email || !allowed.includes(email)) {
       return deny('Forbidden', 403);
     }
 
