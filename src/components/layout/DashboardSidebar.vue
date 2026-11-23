@@ -70,13 +70,8 @@ const navItems: NavItem[] = [
   >
     <!-- Brand header -->
     <div class="sidebar__brand" :class="collapsed ? 'sidebar__brand--collapsed' : ''">
-      <!-- Collapsed: the initial. Open: the logo (white on the black sidebar), full name as its alt -->
-      <div
-        v-if="collapsed"
-        class="sidebar__avatar"
-        :style="{ backgroundColor: 'var(--color-sidebar-active, var(--color-primary))' }"
-        aria-hidden="true"
-      >{{ config.clientName.charAt(0) }}</div>
+      <!-- Collapsed: the gate mark. Open: the full logo (white on the black sidebar), full name as its alt -->
+      <img v-if="collapsed" src="/logo-mark.png" :alt="config.clientName" width="24" height="36" class="sidebar__mark" />
       <div v-else class="sidebar__brand-text">
         <img src="/logo.png" :alt="config.clientName" width="160" height="67" class="sidebar__logo" />
         <p class="sidebar__label">Dashboard</p>
@@ -197,16 +192,10 @@ const navItems: NavItem[] = [
   justify-content: center;
 }
 
-.sidebar__avatar {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 0.875rem;
-  font-weight: 700;
+.sidebar__mark {
+  display: block;
+  width: 1.5rem;
+  height: auto;
   flex-shrink: 0;
 }
 
