@@ -29,7 +29,8 @@ import config from '@/config/dashboard';
 
 .widget__title {
   font-size: 1rem;
-  font-family: var(--font-heading);
+  font-weight: 600;
+  font-family: var(--font-body);
   display: flex;
   align-items: center;
   gap: 0.5rem;

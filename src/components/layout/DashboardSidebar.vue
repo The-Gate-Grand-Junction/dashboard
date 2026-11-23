@@ -11,7 +11,6 @@ import {
   FileBarChart,
   Inbox,
   BarChart3,
-  ClipboardList,
   MessageSquare,
   CreditCard,
   HelpCircle,
@@ -51,11 +50,10 @@ function toggleDarkMode() {
 interface NavItem { to: string; label: string; icon: unknown }
 
 const navItems: NavItem[] = [
-    { to: '/', label: 'Overview', icon: LayoutDashboard },
+  { to: '/', label: 'Overview', icon: LayoutDashboard },
   { to: '/reports', label: 'Monthly Reports', icon: FileBarChart },
   { to: '/submissions', label: 'Submissions', icon: Inbox },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/content-kit', label: 'Content Kit', icon: ClipboardList },
   { to: '/support', label: 'Contact & Support', icon: MessageSquare },
   { to: '/billing', label: 'Billing', icon: CreditCard },
   { to: '/help', label: 'Help', icon: HelpCircle },
@@ -72,12 +70,15 @@ const navItems: NavItem[] = [
   >
     <!-- Brand header -->
     <div class="sidebar__brand" :class="collapsed ? 'sidebar__brand--collapsed' : ''">
+      <!-- Collapsed: the initial. Open: the logo (white on the black sidebar), full name as its alt -->
       <div
+        v-if="collapsed"
         class="sidebar__avatar"
         :style="{ backgroundColor: 'var(--color-sidebar-active, var(--color-primary))' }"
+        aria-hidden="true"
       >{{ config.clientName.charAt(0) }}</div>
-      <div v-if="!collapsed" class="sidebar__brand-text">
-        <p class="sidebar__client-name">{{ config.clientName }}</p>
+      <div v-else class="sidebar__brand-text">
+        <img src="/logo.png" :alt="config.clientName" width="160" height="67" class="sidebar__logo" />
         <p class="sidebar__label">Dashboard</p>
       </div>
     </div>
@@ -110,7 +111,7 @@ const navItems: NavItem[] = [
         </div>
         <div v-if="!collapsed" class="sidebar__user-info">
           <p class="sidebar__user-name">{{ user?.name || 'User' }}</p>
-          <p class="sidebar__user-sub">{{ config.clientName }}</p>
+          <p class="sidebar__user-sub">{{ config.clientName.split(':')[0] }}</p>
         </div>
       </div>
 
@@ -211,20 +212,23 @@ const navItems: NavItem[] = [
 
 .sidebar__brand-text {
   min-width: 0;
+  width: 100%;
 }
 
-.sidebar__client-name {
-  color: white;
-  font-weight: 600;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.sidebar__logo {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  height: auto;
 }
 
 .sidebar__label {
+  margin-top: 0.5rem;
   color: color-mix(in srgb, var(--color-sidebar-text, #9ca3af) 70%, transparent);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 /* ─── Nav ─── */

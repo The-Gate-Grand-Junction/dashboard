@@ -232,8 +232,9 @@ async function submit() {
 
 .support__success-title {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--color-text);
   margin-bottom: 0.5rem;
 }

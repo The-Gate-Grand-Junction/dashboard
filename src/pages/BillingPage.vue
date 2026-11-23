@@ -462,7 +462,7 @@ onMounted(fetchBillingSummary);
 }
 
 .billing-card__header h3 {
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   margin: 0;
@@ -755,6 +755,9 @@ onMounted(fetchBillingSummary);
 
 .billing-placeholder h2 {
   font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--color-text);
   margin: 0;
 }

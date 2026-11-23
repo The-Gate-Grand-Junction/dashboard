@@ -50,7 +50,7 @@ const actions = computed(() =>
 
 <style scoped>
 .greet { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
-.greet__title { font-family: var(--font-heading); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; color: var(--color-text); }
+.greet__title { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem); font-family: var(--font-heading); font-weight: 400; letter-spacing: 0.02em; color: var(--color-text); }
 .greet__sub { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--color-text-secondary); }
 .greet__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .greet__btn {

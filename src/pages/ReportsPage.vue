@@ -363,11 +363,11 @@ onBeforeUnmount(() => chart?.destroy());
 }
 .rep__head { padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--color-border); }
 .rep__eyebrow { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); }
-.rep__title { margin-top: 0.25rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; font-family: var(--font-heading); color: var(--color-text); }
+.rep__title { margin-top: 0.25rem; font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem); font-family: var(--font-heading); font-weight: 400; letter-spacing: 0.02em; color: var(--color-text); }
 .rep__meta { margin-top: 0.35rem; font-size: 0.8125rem; color: var(--color-text-secondary); }
 
 .rep__section { margin-bottom: 1.75rem; break-inside: avoid; }
-.rep__h { margin-bottom: 0.75rem; font-size: 1rem; font-weight: 700; font-family: var(--font-heading); color: var(--color-text); }
+.rep__h { margin-bottom: 0.75rem; font-size: 1rem; font-weight: 600; font-family: var(--font-body); color: var(--color-text); }
 .rep__h4 { margin: 1rem 0 0.35rem; font-size: 0.875rem; font-weight: 700; color: var(--color-text); }
 .rep__prose { max-width: 80ch; font-size: 0.9375rem; line-height: 1.6; color: var(--color-text); white-space: pre-wrap; }
 .rep__fine { margin-top: 0.6rem; max-width: 80ch; font-size: 0.75rem; color: var(--color-text-secondary); }
@@ -381,7 +381,7 @@ onBeforeUnmount(() => chart?.destroy());
 .rep__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
 .rep__tile { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.875rem 1rem; background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius); }
 .rep__tile-label { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-secondary); }
-.rep__tile-value { font-size: 1.5rem; font-weight: 700; font-family: var(--font-heading); color: var(--color-text); }
+.rep__tile-value { font-size: 2rem; font-family: var(--font-heading); font-weight: 400; letter-spacing: 0.02em; color: var(--color-text); }
 .rep__tile-note { font-size: 0.75rem; color: var(--color-text-secondary); }
 .rep__tile-note--up { color: var(--color-up); }
 .rep__tile-note--down { color: var(--color-down); }

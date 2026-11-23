@@ -58,54 +58,10 @@ const config: DashboardConfig = {
       "/reports",
       "/analytics",
       "/billing",
-      "/content-kit",
       "/support",
       "/help"
     ],
     "conversionPage": "/contact"
-  },
-  "contentKit": {
-    "enabled": true,
-    "sections": [
-      {
-        "id": "your_business",
-        "label": "Your Business",
-        "description": "Business name, tagline, industry, location, years in business",
-        "enabled": true,
-        "required": true
-      },
-      {
-        "id": "your_story",
-        "label": "Your Story",
-        "description": "Origin story, mission statement, values, team members",
-        "enabled": true,
-        "required": false
-      },
-      {
-        "id": "your_customers",
-        "label": "Your Customers",
-        "description": "Testimonials, client logos, case studies",
-        "enabled": true,
-        "required": false
-      },
-      {
-        "id": "practical_details",
-        "label": "Practical Details",
-        "description": "Phone, email, address, hours, social links",
-        "enabled": true,
-        "required": true
-      },
-      {
-        "id": "your_goals",
-        "label": "Your Goals",
-        "description": "Primary website goal, secondary goals, target audience",
-        "enabled": true,
-        "required": false
-      }
-    ],
-    "maxPersonalityPicks": 4,
-    "welcomeMessage": "",
-    "completionEmailNotify": true
   }
 };
 

@@ -4,7 +4,6 @@ import DashboardLayout from '@/components/layout/DashboardLayout.vue';
 import {
   LayoutDashboard,
   BarChart3,
-  ClipboardList,
   MessageSquare,
   CreditCard,
   FileBarChart,
@@ -16,7 +15,6 @@ import {
 import config from '@/config/dashboard';
 
 const showAnalytics = config.enabledWidgets.includes('siteAnalytics');
-const showContentKit = config.contentKit?.enabled === true;
 const showBilling = config.billing?.enabled === true;
 const reviewCadence = config.reports?.reviewCadence ?? 'annual';
 const showTutorials = config.enabledWidgets.includes('tutorials') && config.tutorialVideos.length > 0;
@@ -25,7 +23,6 @@ const expanded = ref<Record<string, boolean>>({
   overview: true,
   reports: false,
   analytics: false,
-  contentKit: false,
   billing: false,
   support: false,
   tutorials: false,
@@ -136,30 +133,6 @@ function toggle(key: string) {
         </div>
       </section>
 
-      <!-- Content Kit -->
-      <section v-if="showContentKit" class="help__section">
-        <button type="button" class="help__header" :aria-expanded="expanded.contentKit" @click="toggle('contentKit')">
-          <ClipboardList :size="20" />
-          <span class="help__title">Content Kit</span>
-          <component :is="expanded.contentKit ? ChevronDown : ChevronRight" :size="18" class="help__chevron" />
-        </button>
-        <div v-if="expanded.contentKit" class="help__body">
-          <p>
-            Where you tell us about your business so the content on your site stays
-            accurate — hours, offerings, team, service areas, brand voice. Changes
-            you save here feed into site updates and future content work.
-          </p>
-          <ul>
-            <li>Progress is auto-saved per section — safe to close the tab and come back.</li>
-            <li>The completion percentage at the top tracks how much of the kit is filled in.</li>
-            <li>Not every field is required — fill in what applies and skip what doesn't.</li>
-          </ul>
-          <p>
-            After you make substantial changes, send a note via <strong>Contact &amp; Support</strong>
-            so we know to review and apply them to the live site.
-          </p>
-        </div>
-      </section>
 
       <!-- Billing -->
       <section v-if="showBilling" class="help__section">
@@ -237,12 +210,6 @@ function toggle(key: string) {
               If the login page keeps looping, clear cookies for this site and try again.
             </dd>
 
-            <dt>I made changes in Content Kit but don't see them on my site.</dt>
-            <dd>
-              Content Kit stores your inputs — it doesn't push them to the live site automatically.
-              Send a note via Support when you're ready for us to apply updates. We'll review,
-              clean up anything that needs it, and publish.
-            </dd>
 
             <dt v-if="showAnalytics">The Analytics page is empty.</dt>
             <dd v-if="showAnalytics">
@@ -303,7 +270,7 @@ function toggle(key: string) {
   text-align: left;
   font-size: 0.9375rem;
   font-weight: 600;
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
 }
 
 .help__header:hover {

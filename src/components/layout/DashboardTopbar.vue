@@ -70,14 +70,17 @@ const today = computed(() =>
 }
 
 .topbar__title {
-  font-weight: 600;
-  font-size: 0.875rem;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.625rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
   color: var(--color-text);
 }
 
 @media (min-width: 640px) {
   .topbar__title {
-    font-size: 1rem;
+    font-size: 1.875rem;
   }
 }
 

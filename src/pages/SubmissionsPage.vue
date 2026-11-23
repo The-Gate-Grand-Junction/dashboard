@@ -729,7 +729,7 @@ onMounted(loadList);
 .subs__field dd a { text-decoration: underline; }
 
 .subs__block { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); }
-.subs__block-title { display: block; font-size: 0.9375rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; font-family: var(--font-heading); }
+.subs__block-title { display: block; font-size: 0.9375rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; font-family: var(--font-body); }
 .subs__hint { font-size: 0.75rem; color: var(--color-text-secondary, var(--color-text)); }
 .subs__files { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
 .subs__file {

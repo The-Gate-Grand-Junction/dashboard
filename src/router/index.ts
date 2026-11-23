@@ -6,7 +6,6 @@ const DashboardHome = () => import('@/pages/DashboardHome.vue');
 const ReportsPage = () => import('@/pages/ReportsPage.vue');
 const SubmissionsPage = () => import('@/pages/SubmissionsPage.vue');
 const AnalyticsPage = () => import('@/pages/AnalyticsPage.vue');
-const ContentKitPage = () => import('@/pages/ContentKitPage.vue');
 const SupportPage = () => import('@/pages/SupportPage.vue');
 const BillingPage = () => import('@/pages/BillingPage.vue');
 const HelpPage = () => import('@/pages/HelpPage.vue');
@@ -17,7 +16,6 @@ const routes = [
   { path: '/reports', name: 'Reports', component: ReportsPage },
   { path: '/submissions', name: 'Submissions', component: SubmissionsPage },
   { path: '/analytics', name: 'Analytics', component: AnalyticsPage },
-  { path: '/content-kit', name: 'ContentKit', component: ContentKitPage },
   { path: '/support', name: 'Support', component: SupportPage },
   { path: '/billing', name: 'Billing', component: BillingPage },
   { path: '/help', name: 'Help', component: HelpPage },

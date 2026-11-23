@@ -22,8 +22,12 @@ body {
   min-height: 100dvh;
 }
 
+/* Bebas Neue is a display face: it reads well large and at its one weight,
+   poorly small or faux-bolded. So headings default to Montserrat, and Bebas
+   (weight 400) is kept for page titles, the greeting and big numbers. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -74,9 +78,9 @@ a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text);
 }
 .card__link {

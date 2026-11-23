@@ -101,7 +101,7 @@ const stats = computed(() =>
 
 .mtd__body { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: end; gap: 1.5rem; }
 .mtd__headline { display: flex; flex-direction: column; }
-.mtd__number { font-family: var(--font-heading); font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem); font-weight: 700; line-height: 1; color: var(--color-text); }
+.mtd__number { font-size: clamp(2.5rem, 2rem + 1.5vw, 3.25rem); font-family: var(--font-heading); font-weight: 400; letter-spacing: 0.02em; line-height: 1; color: var(--color-text); }
 .mtd__label { margin-top: 0.35rem; font-size: 0.875rem; color: var(--color-text-secondary); }
 .mtd__change { margin-top: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-text-secondary); }
 .mtd__change--up { color: var(--color-up); }
@@ -117,7 +117,7 @@ const stats = computed(() =>
   margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border);
 }
 .mtd__stat dt { font-size: 0.75rem; color: var(--color-text-secondary); }
-.mtd__stat dd { margin-top: 0.15rem; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-text); }
+.mtd__stat dd { margin-top: 0.15rem; font-size: 1.75rem; font-family: var(--font-heading); font-weight: 400; letter-spacing: 0.02em; color: var(--color-text); }
 
 @media (max-width: 560px) {
   .mtd__body { grid-template-columns: 1fr; }

@@ -24,7 +24,6 @@ Functions never take a client, Stripe customer or analytics hostname from the re
 | `/reports` | Monthly Reports: one stored snapshot per finished month, printable | Always (every tier) |
 | `/submissions` | Form Submissions inbox: search, filters, statuses, notes, attachments, CSV export | `submissionKinds` configured |
 | `/analytics` | Analytics: real visitors by day or month (7 days to since tracking began), top pages, sources; Simple Analytics or GA4 | `enabledWidgets` includes `siteAnalytics` |
-| `/content-kit` | Content Kit | `contentKit.enabled` |
 | `/support` | Contact & Support (emails via Resend) | Always |
 | `/billing` | Billing (Stripe + offline invoices from the Pipeline): a paired invoice set (`metadata.pair_id`) shows as one amount due, credit on account and what the next invoice drops to, "Paid offline" for invoices settled outside Stripe; `metadata.hideFromClient = "true"` keeps a bookkeeping-only invoice off the list | `billing.enabled` |
 | `/help` | Help & How-To | Always |

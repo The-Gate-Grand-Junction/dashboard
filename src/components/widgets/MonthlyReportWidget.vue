@@ -99,7 +99,7 @@ onMounted(() => load());
   background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius);
 }
 .report-card__tile-label { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-secondary); }
-.report-card__tile-value { font-size: 1.625rem; font-weight: 700; font-family: var(--font-heading); color: var(--color-text); }
+.report-card__tile-value { font-size: 2rem; font-family: var(--font-heading); font-weight: 400; letter-spacing: 0.02em; color: var(--color-text); }
 .report-card__tile-note { font-size: 0.75rem; color: var(--color-text-secondary); }
 .report-card__tile-note--up { color: var(--color-up); }
 .report-card__tile-note--down { color: var(--color-down); }

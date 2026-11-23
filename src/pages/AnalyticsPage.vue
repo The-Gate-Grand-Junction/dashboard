@@ -621,7 +621,7 @@ onBeforeUnmount(() => {
 .ana__metric-header { display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.375rem; }
 .ana__metric-icon { color: var(--color-text-secondary, var(--color-text)); }
 .ana__metric-label { font-size: 0.6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-secondary, var(--color-text)); }
-.ana__metric-value { font-size: 1.5rem; font-weight: 700; color: var(--color-text); font-family: var(--font-heading); }
+.ana__metric-value { font-size: 2rem; color: var(--color-text); font-family: var(--font-heading); font-weight: 400; letter-spacing: 0.02em; }
 .ana__metric-trend { display: flex; align-items: center; gap: 0.25rem; margin-top: 0.25rem; font-size: 0.75rem; color: var(--color-text-secondary, var(--color-text)); }
 .ana__metric-trend--up { color: var(--color-success); }
 .ana__metric-trend--down { color: var(--color-danger); }
