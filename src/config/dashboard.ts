@@ -58,6 +58,7 @@ const config: DashboardConfig = {
       "/reports",
       "/analytics",
       "/billing",
+      "/giving",
       "/support",
       "/help"
     ],
