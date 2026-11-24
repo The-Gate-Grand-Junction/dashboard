@@ -4,25 +4,10 @@ import { HandHeart, CalendarDays, Repeat, Landmark, RefreshCw, ExternalLink } fr
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
 import { useAuthToken } from '@/composables/useAuthToken';
 import { apiFetch } from '@/composables/useApi';
+import { money, type Giving, type GiftStatus } from '@/types/giving';
 
 // Gifts from the website's giving form, read from the organization's own
 // Stripe account (netlify/functions/giving.ts).
-type Status = 'received' | 'clearing' | 'failed' | 'refunded' | 'partly-refunded';
-interface Gift {
-  id: string; created: number; name: string; email: string;
-  amount: number; refunded: number; monthly: boolean; bank: boolean; status: Status;
-}
-interface Totals { gross: number; net: number; count: number }
-interface Giving {
-  configured: boolean;
-  timeZone?: string;
-  month?: Totals;
-  year?: Totals;
-  monthlyPartners?: { count: number; perMonth: number };
-  clearing?: { count: number; amount: number };
-  gifts?: Gift[];
-}
-
 const authToken = useAuthToken();
 const loading = ref(true);
 const error = ref<string | null>(null);
@@ -41,14 +26,12 @@ async function load() {
 }
 onMounted(load);
 
-const money = (cents: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
 const day = (s: number) =>
   new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: data.value?.timeZone }).format(s * 1000);
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const monthName = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date());
 
-const STATUS: Record<Status, string> = {
+const STATUS: Record<GiftStatus, string> = {
   received: 'Received',
   clearing: 'Bank transfer clearing',
   failed: "Didn't go through",

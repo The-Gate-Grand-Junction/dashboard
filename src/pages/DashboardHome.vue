@@ -9,6 +9,7 @@ import MonthToDate from '@/components/overview/MonthToDate.vue';
 import SiteHealth from '@/components/overview/SiteHealth.vue';
 import RecentSubmissions from '@/components/overview/RecentSubmissions.vue';
 import WebTeamCard from '@/components/overview/WebTeamCard.vue';
+import GivingCard from '@/components/overview/GivingCard.vue';
 import { hasInbox } from '@/lib/submissions';
 import MonthlyReportWidget from '@/components/widgets/MonthlyReportWidget.vue';
 import TutorialsWidget from '@/components/widgets/TutorialsWidget.vue';
@@ -89,6 +90,7 @@ onMounted(load);
       <div class="overview__columns">
         <div class="overview__main">
           <MonthToDate :month="month" :state="monthState" :this-month="submissions?.thisMonth ?? null" />
+          <GivingCard />
           <MonthlyReportWidget />
         </div>
         <aside class="overview__side" aria-label="Latest submissions, notes and site health">
