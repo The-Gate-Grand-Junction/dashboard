@@ -28,6 +28,6 @@ export async function handler(event: { headers: Record<string, string> }) {
     return { statusCode: 200, headers: JSON_HEADERS, body: JSON.stringify({ configured: true, note, nextVisit }) };
   } catch (err) {
     console.error('web-team failed:', err instanceof Error ? err.message : err);
-    return { statusCode: 502, body: JSON.stringify({ error: 'Your web team’s notes could not be loaded.' }) };
+    return { statusCode: 502, body: JSON.stringify({ error: 'The monthly notes could not be loaded.' }) };
   }
 }

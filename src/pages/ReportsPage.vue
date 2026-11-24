@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const dev = config.developerName || 'your web developer';
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue';
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
 import { FileBarChart, Printer, RefreshCw, Loader2 } from 'lucide-vue-next';
@@ -210,7 +211,7 @@ onBeforeUnmount(() => chart?.destroy());
         </section>
 
         <section v-if="notes" class="rep__section rep__notes">
-          <h3 class="rep__h">From your web team</h3>
+          <h3 class="rep__h">From {{ dev }}</h3>
           <p v-if="notes.summary" class="rep__prose">{{ notes.summary }}</p>
           <template v-if="notes.recommendations">
             <h4 class="rep__h4">Recommendations</h4>

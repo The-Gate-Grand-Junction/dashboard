@@ -111,6 +111,8 @@ export interface DashboardConfig {
   clientName: string;
   clientDomain: string;
   clientEmail: string;
+  /** The developer's first name, for "From Eric" and first-person help text (a solo practice, not a team) */
+  developerName?: string;
   /**
    * Overview banners in priority order. The first whose showFrom/showUntil
    * window includes today is shown, so a banner can be scheduled ahead and

@@ -81,7 +81,7 @@ const tiles = computed(() => {
 
       <div v-else-if="data && !data.configured" class="card giving__notice">
         <p class="giving__notice-title">Giving isn't connected yet</p>
-        <p>Your web team will connect this page to your Stripe account so gifts from the website show up here.</p>
+        <p>This page still needs connecting to your Stripe account. Once it is, gifts from the website show up here.</p>
       </div>
 
       <template v-else-if="data">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const dev = config.developerName || 'your web developer';
 import { ref } from 'vue';
 import DashboardLayout from '@/components/layout/DashboardLayout.vue';
 import {
@@ -40,7 +41,7 @@ function toggle(key: string) {
       <p class="help__intro">
         Welcome to your dashboard. This page explains what each section does and
         how to use it. Still stuck? Head to <strong>Contact &amp; Support</strong>
-        and send a message — we aim to reply within one business day.
+        and send me a message. I aim to reply within one business day.
       </p>
 
       <!-- Overview -->
@@ -59,7 +60,7 @@ function toggle(key: string) {
             <li><strong>Anything waiting on you</strong>, such as an unpaid invoice.</li>
             <li v-if="showAnalytics"><strong>A snapshot of your site traffic</strong> — the full chart lives on the Analytics page.</li>
             <li><strong>Last month's report</strong> at a glance, plus your site's latest speed and quality scores — every month lives on the Monthly Reports page.</li>
-            <li v-if="showTutorials"><strong>Tutorial videos</strong> we've added for your site.</li>
+            <li v-if="showTutorials"><strong>Tutorial videos</strong> I've recorded for your site.</li>
           </ul>
           <p>Use the sidebar on the left to jump to any section.</p>
         </div>
@@ -84,13 +85,13 @@ function toggle(key: string) {
               how people found your site, and Google's speed and quality test of your homepage.
             </li>
             <li>
-              <strong>From your web team:</strong>
+              <strong>From {{ dev }}:</strong>
               <template v-if="reviewCadence === 'monthly'">
-                each month we add a short write-up of the work done, anything unusual in the
+                each month I add a short write-up of the work done, anything unusual in the
                 numbers, and what comes next.
               </template>
               <template v-else>
-                once a year we do a full review of your site, add our notes to that month's
+                once a year I do a full review of your site, add my notes to that month's
                 report, and check in with you by email.
               </template>
             </li>
@@ -103,7 +104,7 @@ function toggle(key: string) {
             </li>
           </ul>
           <p class="help__note">
-            If something in a report needs action from you, we'll reach out directly.
+            If something in a report needs action from you, I'll reach out directly.
             You never have to interpret the numbers on your own.
           </p>
         </div>
@@ -149,8 +150,8 @@ function toggle(key: string) {
             <li><strong>Credits</strong> — any prepayment or referral credit on your account that will be applied against the next invoice.</li>
           </ul>
           <p class="help__note">
-            To update the card we charge or switch payment methods, send a request through
-            Contact &amp; Support — we don't ask you to enter card details on this page.
+            To update the card I charge or switch payment methods, send a request through
+            Contact &amp; Support. You're never asked to enter card details on this page.
           </p>
         </div>
       </section>
@@ -163,16 +164,16 @@ function toggle(key: string) {
           <component :is="expanded.support ? ChevronDown : ChevronRight" :size="18" class="help__chevron" />
         </button>
         <div v-if="expanded.support" class="help__body">
-          <p>Your primary way to reach us. Use the form on the Support page for anything that's not urgent — we aim to reply within one business day.</p>
+          <p>The main way to reach me. Use the form on the Support page for anything that's not urgent. I aim to reply within one business day.</p>
           <ul>
             <li><strong>Bug report</strong> — something is broken (link doesn't work, image missing, form won't submit).</li>
             <li><strong>Update request</strong> — change wording, swap a photo, update hours, add a page.</li>
-            <li><strong>Question</strong> — not sure what to do, want our take on something.</li>
+            <li><strong>Question</strong> — not sure what to do, want my take on something.</li>
             <li><strong>Other</strong> — anything that doesn't fit the above.</li>
           </ul>
           <p class="help__note">
             For time-sensitive issues (site down, payment problem, security concern), send the request
-            with "URGENT" in the subject and we'll prioritize it.
+            with "URGENT" in the subject and I'll prioritize it.
           </p>
         </div>
       </section>
@@ -185,7 +186,7 @@ function toggle(key: string) {
           <component :is="expanded.tutorials ? ChevronDown : ChevronRight" :size="18" class="help__chevron" />
         </button>
         <div v-if="expanded.tutorials" class="help__body">
-          <p>Walk-throughs we've recorded for your site. Open any one in a new tab:</p>
+          <p>Walk-throughs I've recorded for your site. Open any one in a new tab:</p>
           <ul>
             <li v-for="video in config.tutorialVideos" :key="video.url">
               <a :href="video.url" target="_blank" rel="noopener">{{ video.title }}</a>
@@ -214,18 +215,18 @@ function toggle(key: string) {
             <dt v-if="showAnalytics">The Analytics page is empty.</dt>
             <dd v-if="showAnalytics">
               Analytics needs 24–48 hours after launch to begin collecting data. If the site has been
-              live longer than that and you still see nothing, let us know via Support.
+              live longer than that and you still see nothing, let me know via Support.
             </dd>
 
             <dt>I got an invoice but think the amount is wrong.</dt>
             <dd>
               Reply to the invoice email with the question, or send a note via Support with the
-              invoice number. We'll pull it up and get you an answer same-day.
+              invoice number. I'll pull it up and get you an answer the same day.
             </dd>
 
             <dt>How do I update my brand (colors, logo, fonts)?</dt>
             <dd>
-              Send the updated assets via Support. We maintain your brand kit on our side so it
+              Send the updated assets via Support. I keep your brand kit on file so it
               stays consistent across your site and any future work.
             </dd>
           </dl>

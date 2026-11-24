@@ -78,7 +78,7 @@ async function submit() {
         <CheckCircle :size="48" class="support__success-icon" />
         <h2 class="support__success-title">Request Submitted</h2>
         <p class="support__success-text">
-          We've received your message and will get back to you within 1 business day.
+          Your message is on its way. I'll get back to you within 1 business day.
         </p>
         <button class="support__reset" @click="sent = false; form.subject = ''; form.message = '';">
           Submit Another Request
@@ -88,7 +88,7 @@ async function submit() {
       <!-- Form -->
       <form v-else class="support__form" @submit.prevent="submit">
         <p class="support__intro">
-          Need help with your website? Describe your request below and we'll get back to you as soon as possible.
+          Need help with your website? Describe your request below and I'll get back to you as soon as possible.
         </p>
 
         <div class="support__field">

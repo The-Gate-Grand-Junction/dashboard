@@ -5,6 +5,7 @@ const config: DashboardConfig = {
   "clientName": "The Gate: A Meeting Venue",
   "clientDomain": "thegategj.com",
   "clientEmail": "info@thegategj.com",
+  "developerName": "Eric",
   "enabledWidgets": [
     "siteAnalytics",
     "contentEditors"

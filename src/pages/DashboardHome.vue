@@ -91,7 +91,7 @@ onMounted(load);
           <MonthToDate :month="month" :state="monthState" :this-month="submissions?.thisMonth ?? null" />
           <MonthlyReportWidget />
         </div>
-        <aside class="overview__side" aria-label="Latest submissions, your web team and site health">
+        <aside class="overview__side" aria-label="Latest submissions, notes and site health">
           <RecentSubmissions v-if="inbox" :submissions="submissions" :loaded="submissionsLoaded" />
           <WebTeamCard v-if="webTeamState !== 'none'" :web-team="webTeam" :state="webTeamState" />
           <SiteHealth :lighthouse="lighthouse" :loaded="healthLoaded" />

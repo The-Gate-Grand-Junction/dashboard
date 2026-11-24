@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import config from '@/config/dashboard';
+const dev = config.developerName || 'your web developer';
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import { HeartHandshake, CalendarDays, Loader2 } from 'lucide-vue-next';
@@ -29,7 +31,7 @@ const nextVisit = computed(() => {
 <template>
   <section class="card team" aria-labelledby="team-title">
     <div class="card__head">
-      <h2 id="team-title" class="card__title"><HeartHandshake :size="18" aria-hidden="true" /> From your web team</h2>
+      <h2 id="team-title" class="card__title"><HeartHandshake :size="18" aria-hidden="true" /> From {{ dev }}</h2>
       <RouterLink v-if="note" to="/reports" class="card__link">In the report &rarr;</RouterLink>
     </div>
 
@@ -37,7 +39,7 @@ const nextVisit = computed(() => {
       <Loader2 :size="16" class="team__spin" aria-hidden="true" /> Loading…
     </p>
 
-    <p v-else-if="state === 'error'" class="card__empty">Your web team's notes couldn't be loaded just now.</p>
+    <p v-else-if="state === 'error'" class="card__empty">{{ dev }}'s notes couldn't be loaded just now.</p>
 
     <template v-else>
       <figure v-if="note" class="team__note">
@@ -45,7 +47,7 @@ const nextVisit = computed(() => {
         <blockquote class="team__quote">{{ note.summary || note.recommendations }}</blockquote>
       </figure>
       <p v-else class="card__empty">
-        Each month your web team adds a short note here: what was done on your site and what's planned next.
+        Each month {{ dev }} adds a short note here: what was done on your site and what's planned next.
       </p>
 
       <p v-if="nextVisit" class="team__visit">
