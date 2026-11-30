@@ -7,7 +7,23 @@ import config from '@/config/dashboard';
 
 const { user } = useAuth0();
 
-const firstName = computed(() => (user.value?.given_name ?? user.value?.name ?? '').trim().split(/\s+/)[0] || '');
+/**
+ * A person's first name, or nothing ("Good morning" alone). A shared account
+ * named for the organization ("The Gate") would read "Good morning, The", and
+ * a password account's name is often just its email address, so neither is
+ * used as a name.
+ */
+const firstName = computed(() => {
+  const given = user.value?.given_name?.trim();
+  if (given) return given.split(/\s+/)[0]!;
+  const name = (user.value?.name ?? '').trim();
+  if (!name || name.includes('@')) return '';
+  const org = config.clientName.split(':')[0]!.trim().toLowerCase();
+  if (org.startsWith(name.toLowerCase()) || name.toLowerCase().startsWith(org)) return '';
+  // "The …", "A …": an organization's name, not a person's
+  if (/^(the|a|an)\s/i.test(name)) return '';
+  return name.split(/\s+/)[0]!;
+});
 
 const greeting = computed(() => {
   const hour = new Date().getHours();
