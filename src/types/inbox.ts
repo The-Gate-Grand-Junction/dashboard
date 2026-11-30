@@ -26,6 +26,8 @@ export interface InboxList {
 }
 
 export interface MailAttachment {
+  /** Stable address in the message (Gmail's attachmentId changes on every fetch) */
+  partId: string;
   attachmentId: string;
   filename: string;
   mimeType: string;

@@ -7,7 +7,7 @@ import { contentOf, gmail, gmailConfigured, header, parseAddress, sendReply, typ
  *
  *   GET  ?pageToken=…            inbox threads, newest first (25 a page)
  *   GET  ?thread=<id>            one conversation, every message in full
- *   GET  ?thread=<id>&attachment=<id>&message=<id>   one attachment, as a download
+ *   GET  ?thread=<id>&message=<id>&part=<partId>   one attachment, as a download
  *   POST { action: 'reply', threadId, text }          reply to the latest message
  *   POST { action: 'read' | 'unread' | 'archive' | 'unarchive', threadId }
  *
@@ -44,7 +44,11 @@ const entities = (s: string) =>
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&');
+    .replace(/&amp;/g, '&')
+    // Invisible padding marketing mail puts after its preview text
+    .replace(/[\u00AD\u034F\u200B-\u200F\u2060\uFEFF]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 async function listThreads(pageToken?: string) {
   const list = await gmail<{ threads?: { id: string }[]; nextPageToken?: string; resultSizeEstimate?: number }>('threads', {
@@ -98,14 +102,15 @@ async function getThread(id: string) {
   };
 }
 
-async function getAttachment(messageId: string, attachmentId: string, threadId: string) {
+async function getAttachment(messageId: string, partId: string, threadId: string) {
   // Look the attachment up in its message, for its real name and type
   const m = await gmail<GmailMessage>(`messages/${messageId}`, { query: { format: 'full' } });
   if (m.threadId !== threadId) return null;
-  const meta = contentOf(m.payload).attachments.find((a) => a.attachmentId === attachmentId);
+  const meta = contentOf(m.payload).attachments.find((a) => a.partId === partId);
   if (!meta) return null;
   if (meta.size > MAX_ATTACHMENT) return { tooLarge: true as const, meta };
-  const data = await gmail<{ data: string }>(`messages/${messageId}/attachments/${attachmentId}`);
+  // The attachmentId from this same fetch: Gmail changes it on every fetch
+  const data = await gmail<{ data: string }>(`messages/${messageId}/attachments/${meta.attachmentId}`);
   return { tooLarge: false as const, meta, base64: data.data.replace(/-/g, '+').replace(/_/g, '/') };
 }
 
@@ -151,9 +156,9 @@ export async function handler(event: Event) {
       const q = event.queryStringParameters ?? {};
       if (q.thread) {
         if (!ID.test(q.thread)) return reply(400, { error: 'Bad conversation id.' });
-        if (q.attachment) {
-          if (!q.message || !ID.test(q.message) || !/^[A-Za-z0-9_-]{1,1024}$/.test(q.attachment)) return reply(400, { error: 'Bad attachment id.' });
-          const file = await getAttachment(q.message, q.attachment, q.thread);
+        if (q.part) {
+          if (!q.message || !ID.test(q.message) || !/^[0-9.]{1,32}$/.test(q.part)) return reply(400, { error: 'Bad attachment id.' });
+          const file = await getAttachment(q.message, q.part, q.thread);
           if (!file) return reply(404, { error: 'Attachment not found.' });
           if (file.tooLarge) return reply(413, { error: 'This file is too large to open here. Open it in Gmail instead.' });
           const safeName = file.meta.filename.replace(/["\\\r\n]/g, '_');

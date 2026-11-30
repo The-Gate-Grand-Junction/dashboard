@@ -168,9 +168,9 @@ async function sendReply() {
 const downloading = ref<string | null>(null);
 async function download(messageId: string, a: MailAttachment) {
   if (!thread.value) return;
-  downloading.value = a.attachmentId;
+  downloading.value = a.partId;
   try {
-    const qs = new URLSearchParams({ thread: thread.value.id, message: messageId, attachment: a.attachmentId });
+    const qs = new URLSearchParams({ thread: thread.value.id, message: messageId, part: a.partId });
     const res = await fetch(`${FN}?${qs}`, { headers: { Authorization: `Bearer ${await authToken()}` } });
     if (!res.ok) {
       const data = await res.json().catch(() => null);
@@ -308,11 +308,11 @@ onMounted(async () => {
                 </header>
                 <MailBody :html="m.html" :text="m.text" />
                 <ul v-if="m.attachments.length" class="msgs__files">
-                  <li v-for="a in m.attachments" :key="a.attachmentId">
-                    <button type="button" class="msgs__file" :disabled="downloading === a.attachmentId" @click="download(m.id, a)">
+                  <li v-for="a in m.attachments" :key="a.partId">
+                    <button type="button" class="msgs__file" :disabled="downloading === a.partId" @click="download(m.id, a)">
                       <Download :size="14" aria-hidden="true" />
                       <span class="msgs__file-name">{{ a.filename }}</span>
-                      <span class="msgs__file-size">{{ downloading === a.attachmentId ? 'Downloading…' : size(a.size) }}</span>
+                      <span class="msgs__file-size">{{ downloading === a.partId ? 'Downloading…' : size(a.size) }}</span>
                     </button>
                   </li>
                 </ul>

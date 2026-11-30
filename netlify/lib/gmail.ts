@@ -93,7 +93,12 @@ export function parseAddress(raw: string): { name: string; email: string } {
   return { name: '', email: raw.trim() };
 }
 
-export interface Attachment { attachmentId: string; filename: string; mimeType: string; size: number }
+/**
+ * partId is the attachment's stable address in its message. Gmail issues a new
+ * attachmentId each time a message is fetched, so that can't be used to find
+ * it again later.
+ */
+export interface Attachment { partId: string; attachmentId: string; filename: string; mimeType: string; size: number }
 
 /** The readable bodies and the attachments of a message, walking its MIME tree. */
 export function contentOf(part: GmailPart | undefined) {
@@ -103,7 +108,7 @@ export function contentOf(part: GmailPart | undefined) {
   const walk = (p?: GmailPart) => {
     if (!p) return;
     if (p.filename && p.body?.attachmentId) {
-      attachments.push({ attachmentId: p.body.attachmentId, filename: p.filename, mimeType: p.mimeType ?? 'application/octet-stream', size: p.body.size ?? 0 });
+      attachments.push({ partId: p.partId ?? '', attachmentId: p.body.attachmentId, filename: p.filename, mimeType: p.mimeType ?? 'application/octet-stream', size: p.body.size ?? 0 });
     } else if (p.mimeType === 'text/plain' && p.body?.data && !text) {
       text = decode(p.body.data);
     } else if (p.mimeType === 'text/html' && p.body?.data && !html) {
