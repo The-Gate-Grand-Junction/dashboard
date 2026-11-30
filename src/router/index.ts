@@ -9,11 +9,13 @@ const AnalyticsPage = () => import('@/pages/AnalyticsPage.vue');
 const SupportPage = () => import('@/pages/SupportPage.vue');
 const BillingPage = () => import('@/pages/BillingPage.vue');
 const GivingPage = () => import('@/pages/GivingPage.vue');
+const MessagesPage = () => import('@/pages/MessagesPage.vue');
 const HelpPage = () => import('@/pages/HelpPage.vue');
 const NotFound = () => import('@/pages/NotFound.vue');
 
 const routes = [
   { path: '/', name: 'Dashboard', component: DashboardHome },
+  { path: '/messages', name: 'Messages', component: MessagesPage },
   { path: '/reports', name: 'Reports', component: ReportsPage },
   { path: '/submissions', name: 'Submissions', component: SubmissionsPage },
   { path: '/giving', name: 'Giving', component: GivingPage },

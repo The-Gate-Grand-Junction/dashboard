@@ -8,6 +8,7 @@ import { RouterLink, useRoute } from 'vue-router';
 import { useAuth0 } from '@auth0/auth0-vue';
 import {
   LayoutDashboard,
+  Mail,
   FileBarChart,
   Inbox,
   HandHeart,
@@ -52,6 +53,7 @@ interface NavItem { to: string; label: string; icon: unknown }
 
 const navItems: NavItem[] = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
+  { to: '/messages', label: 'Messages', icon: Mail },
   { to: '/reports', label: 'Monthly Reports', icon: FileBarChart },
   { to: '/submissions', label: 'Submissions', icon: Inbox },
   { to: '/giving', label: 'Giving', icon: HandHeart },

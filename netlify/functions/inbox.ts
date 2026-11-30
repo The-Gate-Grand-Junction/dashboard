@@ -35,6 +35,17 @@ interface Event {
   body: string | null;
 }
 
+/** Gmail's snippets come HTML-escaped ("don&#39;t"); the page shows them as text. */
+const entities = (s: string) =>
+  s
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+
 async function listThreads(pageToken?: string) {
   const list = await gmail<{ threads?: { id: string }[]; nextPageToken?: string; resultSizeEstimate?: number }>('threads', {
     query: { labelIds: 'INBOX', maxResults: String(PAGE), ...(pageToken ? { pageToken } : {}) },
@@ -51,11 +62,12 @@ async function listThreads(pageToken?: string) {
         id: t.id,
         subject: header(first, 'Subject') || '(no subject)',
         from,
-        snippet: last.snippet ?? '',
+        snippet: entities(last.snippet ?? ''),
         date: Number(last.internalDate ?? 0),
         count: t.messages.length,
         unread: t.messages.some((m) => m.labelIds?.includes('UNREAD')),
-        hasAttachments: t.messages.some((m) => m.payload?.parts?.some((p) => p.filename)),
+        // The metadata format leaves out the parts; mail with attachments is multipart/mixed
+        hasAttachments: t.messages.some((m) => m.payload?.mimeType === 'multipart/mixed'),
       };
     }),
   );
@@ -74,6 +86,8 @@ async function getThread(id: string) {
       return {
         id: m.id,
         from,
+        // The website's form sends from a no-reply address with the visitor as Reply-To
+        replyTo: header(m, 'Reply-To') ? parseAddress(header(m, 'Reply-To')) : null,
         to: header(m, 'To'),
         cc: header(m, 'Cc'),
         date: Number(m.internalDate ?? 0),

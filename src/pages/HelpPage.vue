@@ -22,6 +22,7 @@ const showTutorials = config.enabledWidgets.includes('tutorials') && config.tuto
 
 const expanded = ref<Record<string, boolean>>({
   overview: true,
+  messages: false,
   reports: false,
   analytics: false,
   billing: false,
@@ -63,6 +64,31 @@ function toggle(key: string) {
             <li v-if="showTutorials"><strong>Tutorial videos</strong> I've recorded for your site.</li>
           </ul>
           <p>Use the sidebar on the left to jump to any section.</p>
+        </div>
+      </section>
+
+      <!-- Messages -->
+      <section class="help__section">
+        <button type="button" class="help__header" :aria-expanded="expanded.messages" @click="toggle('messages')">
+          <Mail :size="20" />
+          <span class="help__title">Messages (the info@ inbox)</span>
+          <component :is="expanded.messages ? ChevronDown : ChevronRight" :size="18" class="help__chevron" />
+        </button>
+        <div v-if="expanded.messages" class="help__body">
+          <p>
+            Email sent to info@thegategj.com, to read and answer without signing in to that mailbox.
+            It is the real Gmail inbox underneath, so anything you do here happens there too.
+          </p>
+          <ul>
+            <li><strong>Read:</strong> pick a conversation on the left. Opening it marks it read; <strong>Mark unread</strong> puts it back.</li>
+            <li><strong>Reply:</strong> write in the box under the conversation and press <strong>Send reply</strong>. It goes from info@ in the same conversation and is saved in its Sent folder. Sign it with your name so they know who wrote.</li>
+            <li><strong>Archive</strong> clears a conversation from the inbox once it's dealt with. Nothing is deleted: it stays in Gmail, and a new reply brings it back.</li>
+            <li><strong>Attachments</strong> download to your computer when you click them. Very large files (over 4 MB) need opening in Gmail.</li>
+            <li><strong>New mail alerts:</strong> when new email arrives, an alert goes to the addresses set up for it, at most every 15 minutes. Please answer here rather than from the alert.</li>
+          </ul>
+          <p class="help__note">
+            Messages sent through the website's contact form also arrive here, so you can answer them directly.
+          </p>
         </div>
       </section>
 
