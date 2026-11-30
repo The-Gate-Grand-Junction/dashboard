@@ -10,19 +10,20 @@ const { user } = useAuth0();
 /**
  * A person's first name, or nothing ("Good morning" alone). A shared account
  * named for the organization ("The Gate") would read "Good morning, The", and
- * a password account's name is often just its email address, so neither is
- * used as a name.
+ * Google splits that name into given_name "The" / family_name "Gate", so the
+ * full name is checked before the given name is used. A password account's
+ * name is often just its email address, which isn't a name either.
  */
 const firstName = computed(() => {
-  const given = user.value?.given_name?.trim();
-  if (given) return given.split(/\s+/)[0]!;
-  const name = (user.value?.name ?? '').trim();
-  if (!name || name.includes('@')) return '';
+  const u = user.value;
+  const full = (u?.name ?? [u?.given_name, u?.family_name].filter(Boolean).join(' ')).trim();
   const org = config.clientName.split(':')[0]!.trim().toLowerCase();
-  if (org.startsWith(name.toLowerCase()) || name.toLowerCase().startsWith(org)) return '';
-  // "The …", "A …": an organization's name, not a person's
-  if (/^(the|a|an)\s/i.test(name)) return '';
-  return name.split(/\s+/)[0]!;
+  const lower = full.toLowerCase();
+  const isOrg = Boolean(lower) && (org.startsWith(lower) || lower.startsWith(org) || /^(the|a|an)\s/.test(lower));
+  if (isOrg) return '';
+  const first = (u?.given_name?.trim() || (full.includes('@') ? '' : full)).split(/\s+/)[0] ?? '';
+  // "The", "A", "An" alone is never a first name
+  return /^(the|a|an)$/i.test(first) ? '' : first;
 });
 
 const greeting = computed(() => {
