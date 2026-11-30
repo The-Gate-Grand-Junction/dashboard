@@ -2,6 +2,14 @@
   command = "pnpm build"
   publish = "dist"
 
+# Netlify's secrets scan fails the build when any env var's value appears in
+# the repo or the build output. These values are public by design (a time
+# zone, the site's hostname, the Auth0 domain and client id that ship in the
+# SPA bundle, an id and a URL that are useless without PIPELINE_DASHBOARD_KEY),
+# so they're left out of the scan. Real secrets stay scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "CLIENT_TIMEZONE,ANALYTICS_HOSTNAME,VITE_AUTH0_DOMAIN,VITE_AUTH0_CLIENT_ID,AUTH0_DOMAIN,AUTH0_CLIENT_ID,PIPELINE_CLIENT_ID,PIPELINE_FUNCTIONS_URL,INBOX_ADDRESS,INBOX_FROM_NAME,DASHBOARD_URL"
+
 [functions]
   directory = "netlify/functions"
 
