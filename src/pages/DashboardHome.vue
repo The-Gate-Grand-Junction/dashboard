@@ -95,7 +95,7 @@ onMounted(load);
         </div>
         <aside class="overview__side" aria-label="Latest submissions, notes and site health">
           <RecentSubmissions v-if="inbox" :submissions="submissions" :loaded="submissionsLoaded" />
-          <WebTeamCard v-if="webTeamState !== 'none'" :web-team="webTeam" :state="webTeamState" />
+          <WebTeamCard :web-team="webTeam" :state="webTeamState" />
           <SiteHealth :lighthouse="lighthouse" :loaded="healthLoaded" />
         </aside>
       </div>

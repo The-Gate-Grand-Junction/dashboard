@@ -40,7 +40,7 @@ announcements: [
 ],
 ```
 
-**From your web team.** The latest published monthly note (summary, else recommendations) and the next maintenance day on the agency calendar, through the Pipeline's `client-web-team`. Left out when the Pipeline isn't connected.
+**From Eric.** The month's maintenance notes, from `src/config/maintenance-notes.ts`, and the next maintenance day on the agency calendar, through the Pipeline's `client-web-team` (date only; calendar titles and notes never leave the Pipeline). Add to the month's list as work goes live and deploy it with that work. Each monthly report shows its own month's list.
 
 **Dark mode** is remembered per browser (`localStorage.theme`); `public/theme.js` applies it before the first paint (a file, so the CSP needs no inline scripts).
 

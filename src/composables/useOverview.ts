@@ -21,8 +21,6 @@ export interface SubmissionSummary {
 }
 
 export interface WebTeam {
-  /** The latest published monthly note. */
-  note: { month: string; summary: string; recommendations: string; publishedAt: string | null } | null;
   /** YYYY-MM-DD of the next maintenance day, if one is on the calendar. */
   nextVisit: string | null;
 }
@@ -54,7 +52,7 @@ export function useOverview() {
   const submissions = ref<SubmissionSummary | null>(null);
   const submissionsLoaded = ref(!hasInbox());
   const webTeam = ref<WebTeam | null>(null);
-  /** 'none' = the Pipeline connection isn't set up, so the card is left out. */
+  /** 'none' = the Pipeline connection isn't set up, so no maintenance day is shown. */
   const webTeamState = ref<'loading' | 'ready' | 'error' | 'none'>('loading');
 
   async function loadCharges(token: string) {

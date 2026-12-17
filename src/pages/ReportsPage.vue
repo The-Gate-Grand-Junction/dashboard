@@ -8,6 +8,7 @@ import { useReports, monthName, monthOnly, nextReportDate } from '@/composables/
 import { compare, formatDuration, AGAINST_MONTH_BEFORE, againstLastYear, type Direction } from '@/lib/trend';
 import { describeSources } from '@/lib/sources';
 import config from '@/config/dashboard';
+import { noteForMonth } from '@/config/maintenance-notes';
 
 /**
  * Every stored monthly report (OVERVIEW-STANDARD 6). A report is a document,
@@ -36,6 +37,8 @@ const generatedOn = computed(() =>
     ? new Date(report.value.generatedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
     : ''
 );
+/** The month's maintenance notes; `notes` is a separate write-up, if one was published. */
+const work = computed(() => (report.value ? noteForMonth(report.value.month) : null));
 const isLatest = computed(() => report.value?.month === months.value[0]);
 
 interface Tile { label: string; value: string; note?: string; dir?: Direction }
@@ -207,6 +210,13 @@ onBeforeUnmount(() => chart?.destroy());
           <h3 class="rep__h">The month in brief</h3>
           <ul class="rep__highlights">
             <li v-for="line in report.highlights" :key="line">{{ line }}</li>
+          </ul>
+        </section>
+
+        <section v-if="work" class="rep__section rep__notes">
+          <h3 class="rep__h">Work on your website</h3>
+          <ul class="rep__highlights">
+            <li v-for="item in work.done" :key="item">{{ item }}</li>
           </ul>
         </section>
 

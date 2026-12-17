@@ -58,7 +58,7 @@ function toggle(key: string) {
           </p>
           <ul>
             <li><strong>Quick actions</strong> to view your website, edit its content, or request a change.</li>
-            <li><strong>News and notes from me:</strong> a banner at the top when something is new or coming up, and a "From {{ dev }}" card with my monthly note and the next maintenance day.</li>
+            <li><strong>News and notes from me:</strong> a banner at the top when something is new or coming up, and a "From {{ dev }}" card with what I've done on your site this month and the next maintenance day.</li>
             <li><strong>Anything waiting on you</strong>, such as an unpaid invoice.</li>
             <li v-if="showAnalytics"><strong>A snapshot of your site traffic</strong> — the full chart lives on the Analytics page.</li>
             <li><strong>Last month's report</strong> at a glance, plus your site's latest speed and quality scores — every month lives on the Monthly Reports page.</li>
